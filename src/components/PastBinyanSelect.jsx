@@ -3,6 +3,7 @@ import { getPastTenseBinyanStats, PAST_TENSE } from '../data/helpers'
 
 const BINYAN_HINTS = {
   'פעל': 'простой активный',
+  'נפעל': 'пассив / возвратный',
   'פיעל': 'интенсив / транзитив',
   'הפעיל': 'каузатив',
   'התפעל': 'возвратный / взаимный',

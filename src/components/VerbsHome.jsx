@@ -7,6 +7,7 @@ import {
 
 const BINYAN_HINTS = {
   'פעל': '4 подгруппы: שלמים, עו״י, ל״י, פ״י',
+  'נפעל': 'пассив / возвратный',
   'פיעל': 'интенсив / транзитив',
   'הפעיל': 'каузатив',
   'התפעל': 'возвратный / взаимный',
@@ -21,7 +22,7 @@ export default function VerbsHome({ onSelect, onBack }) {
       </div>
 
       <p className="text-secondary text-sm mb-8">
-        {VERBS.length} глаголов из «Глаголы с удовольствием» · по биньянам
+        {VERBS.length} глаголов · «Глаголы с удовольствием» и уроки · по биньянам
       </p>
 
       <div className="binyan-grid">
