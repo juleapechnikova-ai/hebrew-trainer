@@ -491,33 +491,30 @@ function VerbPastPairs({ binyans, onBack }) {
       </div>
 
       <div className="pairs-container" style={{ direction: 'rtl' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {pronounList.map(p => {
-            let cls = 'pair-item he'
-            if (matched.has(p)) cls += ' matched'
-            else if (selectedLeft === p) cls += ' selected'
-            if (wrongFlash?.l === p) cls += ' wrong-flash'
-            return (
-              <div key={p} className={cls} onClick={() => handleLeft(p)}>
+        {pronounList.map((p, rowIdx) => {
+          const { pronoun, form } = formList[rowIdx]
+          let leftCls = 'pair-item he'
+          if (matched.has(p)) leftCls += ' matched'
+          else if (selectedLeft === p) leftCls += ' selected'
+          if (wrongFlash?.l === p) leftCls += ' wrong-flash'
+
+          let rightCls = 'pair-item he'
+          if (matched.has(pronoun)) rightCls += ' matched'
+          else if (selectedRight === pronoun) rightCls += ' selected'
+          if (wrongFlash?.r === pronoun) rightCls += ' wrong-flash'
+
+          return (
+            <div className="pairs-row" key={rowIdx}>
+              <div className={leftCls} onClick={() => handleLeft(p)}>
                 <span>{p}</span>
                 <span className="text-secondary text-sm" style={{ marginRight: 6 }}>{PRONOUN_RU[p]}</span>
               </div>
-            )
-          })}
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {formList.map(({ pronoun, form }) => {
-            let cls = 'pair-item he'
-            if (matched.has(pronoun)) cls += ' matched'
-            else if (selectedRight === pronoun) cls += ' selected'
-            if (wrongFlash?.r === pronoun) cls += ' wrong-flash'
-            return (
-              <div key={pronoun} className={cls} onClick={() => handleRight(pronoun)}>
+              <div className={rightCls} onClick={() => handleRight(pronoun)}>
                 {form}
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
       </div>
 
       <div className="mt-16" style={{ display: 'flex', gap: 12 }}>
