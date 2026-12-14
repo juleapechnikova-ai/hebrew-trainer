@@ -122,32 +122,29 @@ export default function AdjectivePairs({ onBack }) {
       </div>
 
       <div className="pairs-container">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {leftItems.map(it => {
-            let cls = 'pair-item'
-            if (matched.has(it.idx)) cls += ' matched'
-            else if (selectedLeft === it.idx) cls += ' selected'
-            if (wrongFlash?.l === it.idx) cls += ' wrong-flash'
-            return (
-              <div key={it.idx} className={cls} onClick={() => handleLeft(it.idx)}>
-                {it.text}
+        {leftItems.map((left, rowIdx) => {
+          const right = rightItems[rowIdx]
+          let leftCls = 'pair-item'
+          if (matched.has(left.idx)) leftCls += ' matched'
+          else if (selectedLeft === left.idx) leftCls += ' selected'
+          if (wrongFlash?.l === left.idx) leftCls += ' wrong-flash'
+
+          let rightCls = 'pair-item he'
+          if (matched.has(right.idx)) rightCls += ' matched'
+          else if (selectedRight === right.idx) rightCls += ' selected'
+          if (wrongFlash?.r === right.idx) rightCls += ' wrong-flash'
+
+          return (
+            <div className="pairs-row" key={rowIdx}>
+              <div className={leftCls} onClick={() => handleLeft(left.idx)}>
+                {left.text}
               </div>
-            )
-          })}
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {rightItems.map(it => {
-            let cls = 'pair-item he'
-            if (matched.has(it.idx)) cls += ' matched'
-            else if (selectedRight === it.idx) cls += ' selected'
-            if (wrongFlash?.r === it.idx) cls += ' wrong-flash'
-            return (
-              <div key={it.idx} className={cls} onClick={() => handleRight(it.idx)}>
-                {it.text}
+              <div className={rightCls} onClick={() => handleRight(right.idx)}>
+                {right.text}
               </div>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
       </div>
 
       {allMatched && (

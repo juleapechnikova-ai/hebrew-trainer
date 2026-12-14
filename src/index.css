@@ -339,7 +339,17 @@ body::before {
 .option-btn.correct { border-color: var(--success); background: #ecfdf3; }
 .option-btn.wrong { border-color: rgba(194, 65, 12, 0.45); background: #fff7ed; }
 
-.pairs-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pairs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pairs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
 .pair-item {
   padding: 12px 10px;
   border: 1px solid var(--border);
@@ -349,6 +359,8 @@ body::before {
   font-size: 0.95rem;
   transition: all 0.18s;
   min-height: 48px;
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
