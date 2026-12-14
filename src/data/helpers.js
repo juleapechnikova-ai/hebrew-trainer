@@ -14,8 +14,8 @@ export const LESSONS = Object.entries(lessonsRaw)
 export const VERBS = verbsRaw
 export const PAST_TENSE = pastTenseRaw
 
-/** Порядок как в «Глаголы с удовольствием». */
-export const BINYAN_ORDER = ['פעל', 'פיעל', 'הפעיל', 'התפעל']
+/** Порядок как в «Глаголы с удовольствием» (+ נפעל из уроков). */
+export const BINYAN_ORDER = ['פעל', 'נפעל', 'פיעל', 'הפעיל', 'התפעל']
 
 /** Подгруппы внутри פעל. */
 export const PAAL_GROUPS = ['שלמים', 'עו"י', 'ל"י', 'פ"י']
